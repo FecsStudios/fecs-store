@@ -49,7 +49,7 @@ POPULAR = [
 FEATURED = ["Steam", "OnlyOffice", "Cisco Packet Tracer", "Kdenlive", "Blender", "Discord"]
 
 _RAW = """
-Steam | juegos | 🎮 | Tienda y biblioteca de juegos de Valve | fp=com.valvesoftware.Steam | n=arch:steam,debian:steam-installer
+Steam | juegos | 🎮 | Tienda y biblioteca de juegos de Valve | fp=com.valvesoftware.Steam | n=arch:steam,debian:steam-installer,fedora:steam,suse:steam
 Heroic Games Launcher | juegos | 🕹️ | Juegos de Epic, GOG y Amazon sin complicaciones | fp=com.heroicgameslauncher.hgl | n=arch:aur:heroic-games-launcher-bin
 Lutris | juegos | 🍷 | Gestor de juegos de Windows, emuladores y launchers | fp=net.lutris.Lutris | n=*:lutris
 Bottles | juegos | 🍾 | Ejecuta programas de Windows con Wine fácilmente | fp=com.usebottles.bottles | n=arch:aur:bottles
@@ -112,7 +112,7 @@ Olive | multimedia | 🫒 | Editor de video no lineal moderno | fp=org.olivevide
 Flowblade | multimedia | 🌊 | Editor de video multipista | fp=io.github.jliljebl.Flowblade | n=arch:flowblade,debian:flowblade
 Pitivi | multimedia | 🎞️ | Editor de video de GNOME | fp=org.pitivi.Pitivi | n=*:pitivi
 DaVinci Resolve | multimedia | 🎬 | Edición, color, VFX y audio de nivel cine | n=arch:aur:davinci-resolve | dl=https://www.blackmagicdesign.com/products/davinciresolve | by=Blackmagic Design | note=Descarga gratuita desde Blackmagic (pide registro). Necesita una GPU compatible.
-OBS Studio | multimedia | 🔴 | Grabación y streaming en directo | fp=com.obsproject.Studio | n=arch:obs-studio,debian:obs-studio
+OBS Studio | multimedia | 🔴 | Grabación y streaming en directo | fp=com.obsproject.Studio | n=arch:obs-studio,debian:obs-studio,fedora:obs-studio,suse:obs-studio
 HandBrake | multimedia | 🍍 | Convierte y comprime video | fp=fr.handbrake.ghb | n=arch:handbrake,debian:handbrake
 Audacity | multimedia | 🎙️ | Editor de audio multipista | fp=org.audacityteam.Audacity | n=*:audacity
 Tenacity | multimedia | 🎚️ | Editor de audio libre basado en Audacity | fp=org.tenacityaudio.Tenacity
@@ -120,7 +120,7 @@ Ardour | multimedia | 🎛️ | Estación de trabajo de audio digital | fp=org.a
 LMMS | multimedia | 🎹 | Producción musical y beats | fp=io.lmms.LMMS | n=arch:lmms,debian:lmms,fedora:lmms
 MuseScore | multimedia | 🎼 | Escribe y reproduce partituras | fp=org.musescore.MuseScore | n=arch:musescore
 Mixxx | multimedia | 🎧 | Software para DJ | fp=org.mixxx.Mixxx | n=arch:mixxx,debian:mixxx
-VLC | multimedia | 🔶 | Reproduce cualquier formato de video y audio | fp=org.videolan.VLC | n=arch:vlc,debian:vlc
+VLC | multimedia | 🔶 | Reproduce cualquier formato de video y audio | fp=org.videolan.VLC | n=arch:vlc,debian:vlc,fedora:vlc,suse:vlc
 mpv | multimedia | ▶️ | Reproductor minimalista y potente | fp=io.mpv.Mpv | n=arch:mpv,debian:mpv
 Kodi | multimedia | 📺 | Centro multimedia para tu sala | fp=tv.kodi.Kodi | n=arch:kodi,debian:kodi
 Stremio | multimedia | 🍿 | Centro de streaming y addons | fp=com.stremio.Stremio
@@ -160,7 +160,7 @@ Canva | diseno | 🪄 | Diseño gráfico fácil para todos | web=https://www.can
 Penpot | diseno | 🖋️ | Diseño y prototipos de código abierto | web=https://design.penpot.app
 SketchUp Web | diseno | 🏗️ | Modelado 3D en el navegador | web=https://app.sketchup.com
 Excalidraw | diseno | 🧑‍🎨 | Pizarra con estilo dibujado a mano | web=https://excalidraw.com
-Visual Studio Code | dev | 💻 | Editor de código moderno de Microsoft | fp=com.visualstudio.code | n=arch:aur:visual-studio-code-bin | dl=https://code.visualstudio.com/Download
+Visual Studio Code | dev | 💻 | Editor de código moderno de Microsoft | fp=com.visualstudio.code | n=arch:aur:visual-studio-code-bin,debian:code,fedora:code,suse:code | dl=https://code.visualstudio.com/Download
 VSCodium | dev | 🧑‍💻 | VS Code sin telemetría de Microsoft | fp=com.vscodium.codium | n=arch:aur:vscodium-bin | dl=https://vscodium.com
 Cursor | dev | ⌨️ | Editor de código con IA integrada | n=arch:aur:cursor-bin | dl=https://cursor.com/downloads
 Android Studio | dev | 🤖 | IDE oficial para apps Android | fp=com.google.AndroidStudio | n=arch:aur:android-studio
@@ -199,15 +199,15 @@ PuTTY | redes | ⌨️ | Cliente SSH y serie | n=*:putty
 Termius | redes | 🔐 | Cliente SSH moderno | fp=com.termius.Termius
 Nmap | redes | 🛰️ | Escáner de red y puertos | n=*:nmap
 Tailscale | redes | 🧵 | VPN en malla fácil de usar | n=arch:tailscale | dl=https://tailscale.com/download/linux
-Discord | internet | 💬 | Chat de voz, video y texto para comunidades | fp=com.discordapp.Discord | n=arch:discord | dl=https://discord.com/download
-Telegram | internet | ✈️ | Mensajería rápida y cifrada | fp=org.telegram.desktop | n=arch:telegram-desktop,debian:telegram-desktop,suse:telegram-desktop
+Discord | internet | 💬 | Chat de voz, video y texto para comunidades | fp=com.discordapp.Discord | n=arch:discord,debian:discord,fedora:discord,suse:discord | dl=https://discord.com/download
+Telegram | internet | ✈️ | Mensajería rápida y cifrada | fp=org.telegram.desktop | n=arch:telegram-desktop,debian:telegram-desktop,fedora:telegram,suse:telegram-desktop
 Signal | internet | 🔒 | Mensajería privada | fp=org.signal.Signal | n=arch:signal-desktop
 Slack | internet | 💼 | Comunicación para equipos | fp=com.slack.Slack | n=arch:aur:slack-desktop
 Zoom | internet | 📹 | Videoconferencias y clases virtuales | fp=us.zoom.Zoom | n=arch:aur:zoom | dl=https://zoom.us/download
 Microsoft Teams | internet | 👥 | Reuniones y chat de Microsoft | fp=com.github.IsmaelMartinez.teams_for_linux | web=https://teams.microsoft.com
 Element | internet | 🔗 | Chat descentralizado con Matrix | fp=im.riot.Riot
 Thunderbird | internet | 📧 | Cliente de correo de Mozilla | fp=org.mozilla.Thunderbird | n=*:thunderbird
-Firefox | internet | 🦊 | Navegador libre de Mozilla | fp=org.mozilla.firefox | n=arch:firefox,fedora:firefox,suse:MozillaFirefox
+Firefox | internet | 🦊 | Navegador libre de Mozilla | fp=org.mozilla.firefox | n=arch:firefox,debian:firefox,fedora:firefox,suse:MozillaFirefox
 Google Chrome | internet | 🌐 | Navegador de Google | fp=com.google.Chrome | n=arch:aur:google-chrome | dl=https://www.google.com/chrome/
 Chromium | internet | 🔵 | Navegador de código abierto base de Chrome | fp=org.chromium.Chromium | n=*:chromium
 Brave | internet | 🦁 | Navegador privado con bloqueo de anuncios | fp=com.brave.Browser | n=arch:aur:brave-bin | dl=https://brave.com/linux/

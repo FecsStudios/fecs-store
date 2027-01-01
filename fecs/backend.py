@@ -466,6 +466,22 @@ class Backend:
             return False, "nosudo"
         return False, "badpass"
 
+    def _apt_lists_recent(self) -> bool:
+        """True si las listas de apt se actualizaron hace menos de 6 horas."""
+        try:
+            lists_dir = Path("/var/lib/apt/lists")
+            if not lists_dir.exists():
+                return False
+            now = time.time()
+            for f in lists_dir.iterdir():
+                if f.is_file():
+                    age = now - f.stat().st_mtime
+                    if age > 6 * 3600:  # más de 6 horas
+                        return False
+            return True
+        except OSError:
+            return False
+
     def _native_cmds(self, action: str, pkg: str) -> list[list[str]]:
         fam = self.distro.family
         if fam == "arch":
@@ -474,7 +490,11 @@ class Backend:
         if fam == "debian":
             apt = ["apt-get", "-o", "DPkg::Lock::Timeout=120", "-o", "Acquire::Retries=3"]
             if action == "install":   # un repositorio de terceros roto no debe impedir instalar
-                return [["sh", "-c", "apt-get update || true"], apt + ["install", "-y", pkg]]
+                cmds: list[list[str]] = []
+                if not self._apt_lists_recent():
+                    cmds.append(["sh", "-c", "apt-get update || true"])
+                cmds.append(apt + ["install", "-y", "--no-install-recommends", pkg])
+                return cmds
             return [apt + ["remove", "-y", pkg]]
         if fam == "fedora":
             dnf = ["dnf", "-y", "--setopt=max_parallel_downloads=10", "--setopt=fastestmirror=True"]
@@ -493,7 +513,7 @@ class Backend:
         if not self.has_flatpak:
             cmds = self._native_cmds("install", "flatpak")
             if cmds:
-                steps.append(Step("Instalando Flatpak", self._root(cmds)))
+                steps.append(Step("Instalando Flatpak", self._root(cmds), heal=self._root([["apt-get", "update"]]) if self.distro.family == "debian" else None))
         steps.append(Step("Activando Flathub", ["flatpak", "remote-add", "--user", "--if-not-exists",
                                                 "flathub", FLATHUB_REPO]))
         return steps
@@ -694,7 +714,7 @@ class Backend:
         if p and p.poll() is None:
             self._kill(p, getattr(self, "_proc_group", False))
 
-    STALL_SECS = 240   # Flatpak sin red, sin salida y sin CPU durante este tiempo = descarga atascada
+    STALL_SECS = 60    # Flatpak sin red, sin salida y sin CPU durante este tiempo = descarga atascada
 
     @staticmethod
     def _cpu_ticks(pid: int) -> int:
