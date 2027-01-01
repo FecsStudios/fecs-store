@@ -17,7 +17,10 @@ Claves opcionales:
 """
 from __future__ import annotations
 
+import json
 import re
+import urllib.error
+import urllib.request
 from dataclasses import dataclass, field
 
 FAMILIES = ("arch", "debian", "fedora", "suse")
@@ -262,24 +265,24 @@ Duolingo | educacion | 🦉 | Aprende idiomas jugando | web=https://www.duolingo
 Google Classroom | educacion | 🏫 | Clases y tareas en línea | web=https://classroom.google.com
 Drift | multimedia | 🌀 | Editor de video de escritorio gratuito y fácil (Qt 6 + FFmpeg) | fp=org.cutwire.Drift | dl=https://github.com/CutWire-Studios/Drift/releases/latest | by=CutWire Studios | note=Si no sale la opción Flatpak, descarga desde GitHub el AppImage, el Flatpak o el paquete para Arch.
 Concat | multimedia | ✂️ | Editor de video libre y multiplataforma, alternativa a CapCut | dl=https://github.com/jub0t/concat/releases/latest | by=jub0t | note=En GitHub hay paquetes .deb, .rpm, .pkg.tar.zst (Arch) y AppImage.
-ArtCraft Launcher | utiles | 🚀 | Instala y actualiza toda la suite de apps Craft | dl=https://github.com/storytold/craft-launcher/releases/latest | by=ArtCraft (Storytold) | note=Descarga el AppImage (x86_64 o ARM64), dale permisos de ejecución y úsalo para instalar FilmCraft, WordCraft y el resto de apps Craft.
-ArtCraft | diseno | 🎨 | Estudio de imágenes y video con IA para artistas | dl=https://getartcraft.com | by=ArtCraft (Storytold)
-FilmCraft | multimedia | 🎞️ | Editor de video profesional no lineal hecho en Rust | dl=https://getartcraft.com/apps/filmcraft | by=ArtCraft (Storytold) | note=En desarrollo. Hay AppImage, Flatpak, .deb, .rpm y tarball en su página, o instálalo con ArtCraft Launcher.
-WordCraft | oficina | 📝 | Procesador de textos de código abierto de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-GridCraft | oficina | 🧮 | Hojas de cálculo y análisis de datos de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-DeckCraft | oficina | 📽️ | Presentaciones y diapositivas de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-PdfCraft | oficina | 📑 | Lee, une, divide y protege PDFs | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=Versión alfa. Instálalo con ArtCraft Launcher.
-PhotoCraft | diseno | 📸 | Edición de imágenes de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=Versión alfa. Instálalo con ArtCraft Launcher.
-VectorCraft | diseno | 🖋️ | Ilustración vectorial de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-LightCraft | diseno | 🌅 | Biblioteca de fotos y revelado RAW | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-DesignCraft | diseno | 📐 | Maquetación y publicación de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-FigCraft | diseno | 🧩 | Diseño de interfaces y prototipos | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=Versión alfa. Instálalo con ArtCraft Launcher.
-CADCraft | diseno | 🏗️ | CAD 2D y 3D de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-TextureCraft | diseno | 🖼️ | Pintura de texturas 3D | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-MaterialCraft | diseno | 🧱 | Materiales procedurales por nodos | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-EffectCraft | multimedia | ✨ | Motion graphics y efectos visuales | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-SoundCraft | multimedia | 🔊 | Grabación, edición y mezcla de audio | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=En desarrollo. Instálalo con ArtCraft Launcher.
-Craft Anything | dev | 🛠️ | Explora cómo funciona el software y crea tu propia versión | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | note=Versión alfa. Instálalo con ArtCraft Launcher.
+ArtCraft Launcher | utiles | 🚀 | Instala y actualiza toda la suite de apps Craft | dl=https://github.com/storytold/craft-launcher/releases/latest | by=ArtCraft (Storytold) | repo=https://github.com/storytold/craft-launcher | security=unverified | note=Descarga el AppImage (x86_64 o ARM64), dale permisos de ejecución y úsalo para instalar FilmCraft, WordCraft y el resto de apps Craft.
+ArtCraft | diseno | 🎨 | Estudio de imágenes y video con IA para artistas | dl=https://getartcraft.com | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified
+FilmCraft | multimedia | 🎞️ | Editor de video profesional no lineal hecho en Rust | dl=https://getartcraft.com/apps/filmcraft | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Hay AppImage, Flatpak, .deb, .rpm y tarball en su página, o instálalo con ArtCraft Launcher.
+WordCraft | oficina | 📝 | Procesador de textos de código abierto de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+GridCraft | oficina | 🧮 | Hojas de cálculo y análisis de datos de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+DeckCraft | oficina | 📽️ | Presentaciones y diapositivas de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+PdfCraft | oficina | 📑 | Lee, une, divide y protege PDFs | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=Versión alfa. Instálalo con ArtCraft Launcher.
+PhotoCraft | diseno | 📸 | Edición de imágenes de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=Versión alfa. Instálalo con ArtCraft Launcher.
+VectorCraft | diseno | 🖋️ | Ilustración vectorial de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+LightCraft | diseno | 🌅 | Biblioteca de fotos y revelado RAW | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+DesignCraft | diseno | 📐 | Maquetación y publicación de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+FigCraft | diseno | 🧩 | Diseño de interfaces y prototipos | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=Versión alfa. Instálalo con ArtCraft Launcher.
+CADCraft | diseno | 🏗️ | CAD 2D y 3D de la suite Craft | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+TextureCraft | diseno | 🖼️ | Pintura de texturas 3D | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+MaterialCraft | diseno | 🧱 | Materiales procedurales por nodos | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+EffectCraft | multimedia | ✨ | Motion graphics y efectos visuales | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+SoundCraft | multimedia | 🔊 | Grabación, edición y mezcla de audio | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=En desarrollo. Instálalo con ArtCraft Launcher.
+Craft Anything | dev | 🛠️ | Explora cómo funciona el software y crea tu propia versión | dl=https://getartcraft.com/apps | by=ArtCraft (Storytold) | repo=https://getartcraft.com | security=unverified | note=Versión alfa. Instálalo con ArtCraft Launcher.
 Avidemux | multimedia | 🎬 | Cortar, filtrar y recodificar video rápido | fp=org.avidemux.Avidemux | n=arch:avidemux-qt,debian:avidemux,fedora:avidemux
 Natron | multimedia | 🌌 | Composición de efectos visuales por nodos | fp=fr.natron.Natron
 Synfig Studio | multimedia | 🎞️ | Animación 2D vectorial | fp=org.synfig.SynfigStudio | n=*:synfigstudio
@@ -415,6 +418,8 @@ class Source:
     url: str = ""
     official: bool = True
     note: str = ""
+    security_level: str = "community"   # trusted | community | unverified
+    repo_url: str = ""                  # enlace al repo / página oficial para mostrar al usuario
 
 
 @dataclass
@@ -432,6 +437,8 @@ class App:
     screenshots: list[str] = field(default_factory=list)
     note: str = ""
     curated: bool = True
+    security_level: str = "community"   # trusted | community | unverified
+    repo_url: str = ""                  # enlace al repo / página oficial para mostrar al usuario
     _search: str = ""
 
     def __post_init__(self):
@@ -459,19 +466,24 @@ class App:
             if pkg:
                 if pkg.startswith("aur:"):
                     out.append(Source("aur", "Nativo · AUR", pkg[4:], official=False,
-                                      note="Paquete de la comunidad (se compila con yay/paru)."))
+                                      note="Paquete de la comunidad (se compila con yay/paru).",
+                                      security_level=self.security_level, repo_url=self.repo_url))
                 else:
                     out.append(Source("native", f"Nativo · {pm}", pkg,
-                                      note=f"Paquete de los repositorios de {distro.name}."))
+                                      note=f"Paquete de los repositorios de {distro.name}.",
+                                      security_level=self.security_level, repo_url=self.repo_url))
         if self.fp:
             out.append(Source("flatpak", "Flatpak · Flathub", self.fp,
-                              note="Corre aislado en su propio contenedor; funciona igual en cualquier distro."))
+                              note="Corre aislado en su propio contenedor; funciona igual en cualquier distro.",
+                              security_level="trusted", repo_url="https://flathub.org"))
         if self.web:
             out.append(Source("web", "Web app", url=self.web,
-                              note="Se abre en tu navegador; puedes crear un acceso directo como si fuera una app."))
+                              note="Se abre en tu navegador; puedes crear un acceso directo como si fuera una app.",
+                              security_level=self.security_level, repo_url=self.repo_url))
         if self.dl:
             out.append(Source("download", "Descarga oficial", url=self.dl,
-                              note="Instalador del sitio del fabricante."))
+                              note="Instalador del sitio del fabricante.",
+                              security_level=self.security_level, repo_url=self.repo_url))
         return out
 
 
@@ -516,9 +528,80 @@ def load_curated() -> list[App]:
                         web=kv.get("web", ""), dl=kv.get("dl", ""),
                         creator=kv.get("by", ""),
                         screenshots=[url for url in kv.get("img", "").split(";") if url],
-                        note=kv.get("note", "")))
+                        note=kv.get("note", ""),
+                        security_level=kv.get("security", "community"),
+                        repo_url=kv.get("repo", "")))
     order = {slug(n): i for i, n in enumerate(POPULAR)}
     apps.sort(key=lambda a: order.get(a.key, 10_000))
+    return apps
+
+
+def load_github_apps(repos: list[str]) -> list[App]:
+    """Descarga automáticamente apps desde releases de GitHub.
+
+    Para cada repositorio ``usuario/repo`` consulta
+    ``https://api.github.com/repos/{repo}/releases/latest`` y crea un
+    objeto ``App`` con el primer asset útil (AppImage, .deb, .rpm, .tar.gz…).
+
+    Las apps creadas por esta función llevan ``security_level="community"``
+    porque provienen de repos públicos de la comunidad y no han sido
+    revisadas por el equipo de Fecs Store.
+
+    Devuelve una lista de objetos ``App`` (vacía si falla la red o no hay assets).
+    """
+    apps: list[App] = []
+    ua = {"User-Agent": "FecsStore/2.2.0", "Accept": "application/vnd.github+json"}
+
+    for repo in repos:
+        try:
+            req = urllib.request.Request(
+                f"https://api.github.com/repos/{repo}/releases/latest", headers=ua
+            )
+            with urllib.request.urlopen(req, timeout=15) as r:
+                rel = json.loads(r.read().decode("utf-8", "replace"))
+        except (urllib.error.URLError, urllib.error.HTTPError, OSError, ValueError):
+            continue
+
+        tag = rel.get("tag_name", "")
+        rel_name = rel.get("name") or tag or repo.split("/")[-1]
+        body = (rel.get("body") or "").strip()
+        html_url = rel.get("html_url", f"https://github.com/{repo}")
+
+        assets = rel.get("assets", [])
+        # Buscar el asset más útil: AppImage primero, luego paquetes, luego zip/tar
+        asset_url = ""
+        for a in assets:
+            name = a.get("name", "").lower()
+            if name.endswith((".appimage", ".appimage.zsync")):
+                asset_url = a.get("browser_download_url", "")
+                break
+        if not asset_url:
+            for a in assets:
+                name = a.get("name", "").lower()
+                if name.endswith((".deb", ".rpm", ".pkg.tar.zst", ".tar.gz", ".tar.xz", ".zip")):
+                    asset_url = a.get("browser_download_url", "")
+                    break
+
+        if not asset_url:
+            continue
+
+        cat = guess_category(rel_name, body)
+        key = f"github-{slug(repo)}"
+
+        apps.append(App(
+            key=key,
+            name=rel_name,
+            cat=cat,
+            emoji="",
+            desc=body.splitlines()[0] if body else f"App desde {repo}",
+            dl=asset_url,
+            creator=repo.split("/")[0] if "/" in repo else "",
+            note=f"Instalador descargado desde GitHub ({repo}). "
+                 f"Fecs Store no ha verificado este archivo. Úsalo bajo tu propio riesgo.",
+            security_level="community",
+            repo_url=html_url,
+        ))
+
     return apps
 
 
@@ -544,11 +627,14 @@ def guess_category(name: str, desc: str) -> str:
 
 
 class Catalog:
-    """Catálogo curado + todo Flathub (cuando está disponible)."""
+    """Catálogo curado + todo Flathub (cuando está disponible) + apps automáticas de GitHub."""
 
-    def __init__(self):
+    def __init__(self, github_repos: list[str] | None = None):
         self.curated = load_curated()
-        self.apps: list[App] = list(self.curated)
+        github_apps: list[App] = []
+        if github_repos:
+            github_apps = load_github_apps(github_repos)
+        self.apps: list[App] = list(self.curated) + list(github_apps)
         self.by_key = {a.key: a for a in self.apps}
         self.by_fp = {a.fp: a for a in self.apps if a.fp}
         self.flathub_loaded = False
@@ -567,7 +653,8 @@ class Catalog:
                 continue
             name = name or fid.split(".")[-1]
             extras.append(App(key=f"fp-{fid.lower()}", name=name, cat=guess_category(name, desc),
-                              emoji="", desc=desc or "Aplicación de Flathub", fp=fid, curated=False))
+                              emoji="", desc=desc or "Aplicación de Flathub", fp=fid, curated=False,
+                              security_level="trusted", repo_url="https://flathub.org"))
         extras.sort(key=lambda a: a.name.lower())
         self.apps = list(self.curated) + extras
         self.by_key = {a.key: a for a in self.apps}

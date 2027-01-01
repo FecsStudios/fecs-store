@@ -885,6 +885,36 @@ class DetailDialog(QDialog):
         hint.setObjectName("dHint")
         root.addWidget(hint)
 
+        # --- Advertencia de seguridad para apps no verificadas ---
+        if app.security_level != "trusted":
+            warn = QFrame()
+            warn.setObjectName("secWarn")
+            warn.setStyleSheet(
+                f"QFrame#secWarn {{ background: rgba(255, 180, 84, 0.12); "
+                f"border: 1px solid rgba(255, 180, 84, 0.5); border-radius: 10px; }}"
+            )
+            wl = QVBoxLayout(warn)
+            wl.setContentsMargins(14, 10, 14, 10)
+            wl.setSpacing(6)
+            wt = QLabel("⚠️  App no verificada por Fecs Store")
+            wt.setStyleSheet("font-weight: 800; color: #ffb454; font-size: 13px;")
+            wl.addWidget(wt)
+            wd = QLabel(
+                f"Esta aplicación proviene de {app.repo_url or 'una fuente externa'} "
+                f"y no ha sido revisada por el equipo de Fecs Store. "
+                f"Descargarla e instalarla es bajo tu propio riesgo."
+            )
+            wd.setWordWrap(True)
+            wd.setStyleSheet("color: #c3cbdc; font-size: 12px;")
+            wl.addWidget(wd)
+            if app.repo_url:
+                wr = QLabel(f"🔗 Ver origen: {app.repo_url}")
+                wr.setStyleSheet("color: #7c6cff; font-size: 12px;")
+                wr.setTextInteractionFlags(Qt.TextInteractionFlag.TextBrowserInteraction)
+                wr.setOpenExternalLinks(True)
+                wl.addWidget(wr)
+            root.addWidget(warn)
+
         self.cards: list[SourceCard] = []
         self.group = QButtonGroup(self)
         if not self.sources:
@@ -1263,7 +1293,9 @@ class StoreWindow(QMainWindow):
     def __init__(self):
         super().__init__()
         self.backend = Backend()
-        self.catalog = Catalog()
+        self.catalog = Catalog(github_repos=[
+            "storytold/craft-launcher",
+        ])
         self.icons = IconProvider(self.backend)
         self.ctx = Ctx(self.backend, self.catalog, self.icons)
         self.tasks = TaskManager(self.backend)
